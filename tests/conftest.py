@@ -6,6 +6,8 @@ from datetime import datetime
 
 from pages.input_page import InputPage
 from pages.button_page import ButtonPage
+from pages.checkboxes_page import CheckBoxPage
+from pages.select_page import SelectPage
 
 @pytest.fixture()
 def input_page(page: Page):
@@ -16,12 +18,12 @@ def button_page(page: Page):
     return ButtonPage(page)
 
 @pytest.fixture()
-def select_page(page: Page):
-    return SelectPage(page)
+def checkbox_page(page: Page):
+    return CheckBoxPage(page)
 
 @pytest.fixture()
-def checkbox_page(page: Page):
-    return Checkbox(page)
+def select_page(page: Page):
+    return SelectPage(page)
 
 @pytest.fixture()
 def radio_page(page: Page):
