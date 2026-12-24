@@ -9,7 +9,6 @@ class DragAndDropPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу Drag and Drop")
         self.source = page.locator("#rect-draggable")
         self.target = page.locator("#rect-droppable")
         self.req_header = page.locator("#req_header")

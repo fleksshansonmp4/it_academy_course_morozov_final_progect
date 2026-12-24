@@ -9,7 +9,6 @@ class SelectPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу Select")
         self.select = page.locator("#id_choose_language")
         self.label_select = page.locator("label[for='id_choose_language']")
         self.submit_button = page.locator("#submit-id-submit")
@@ -17,7 +16,7 @@ class SelectPage(BasePage):
 
     def choose_in_select(self, value):
         self.select.select_option(value)
-        logger.info(f"Выбрали {value} в выпадающем списке")
+        logger.info("Выбрали {value} в выпадающем списке")
 
     def click_submit_button(self):
         self.submit_button.click()

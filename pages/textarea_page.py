@@ -9,9 +9,8 @@ class TextAreaPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу TextArea")
-        self.textarea_label = page.locator(f"label[for='id_text_area']")
-        self.textarea = page.locator(f"#id_text_area")
+        self.textarea_label = page.locator("label[for='id_text_area']")
+        self.textarea = page.locator("#id_text_area")
         self.submit_button = page.locator("#submit-id-submit")
         self.result_text = page.locator("#result-text")
 

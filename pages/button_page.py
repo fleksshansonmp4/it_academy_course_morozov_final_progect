@@ -9,14 +9,13 @@ class ButtonPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу Button")
         self.select_state = page.locator("#id_select_state")
         self.submit_button = page.locator("#submit-id-submit")
         self.result_text = page.locator("#result-text")
 
     def select_state_change_enable(self):
         self.select_state.select_option("Enabled")
-        logger.info(f"Выбрали Enabled в выпадающем списке")
+        logger.info("Выбрали Enabled в выпадающем списке")
 
     def check_submit_button_enabled(self):
         expect(self.submit_button).not_to_be_disabled()
@@ -24,7 +23,7 @@ class ButtonPage(BasePage):
 
     def select_state_change_disable(self):
         self.select_state.select_option("Disabled")
-        logger.info(f"Выбрали Disabled в выпадающем списке")
+        logger.info("Выбрали Disabled в выпадающем списке")
 
     def check_submit_button_disabled(self):
         expect(self.submit_button).to_be_disabled()

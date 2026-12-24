@@ -9,9 +9,8 @@ class CheckBoxPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу Checkboxes")
         self.checkbox = page.locator("#id_checkbox_0")
-        self.checkbox_label = page.locator(f"label[for='id_checkbox_0']")
+        self.checkbox_label = page.locator("label[for='id_checkbox_0']")
         self.submit_button = page.locator("#submit-id-submit")
         self.result_text = page.locator("#result-text")
 

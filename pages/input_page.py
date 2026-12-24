@@ -9,7 +9,6 @@ class InputPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        logger.info("Открываем страницу Input")
         self.text_string = page.locator("#id_text_string")
         self.result_text = page.locator("#result-text")
         self.error_valid_chars_string = page.get_by_text("Enter a valid string consisting of letters, numbers, underscores or hyphens.")
@@ -22,24 +21,24 @@ class InputPage(BasePage):
 
     def press_enter(self):
         self.text_string.press("Enter")
-        logger.info(f"Нажимаем клавишу Enter")
+        logger.info("Нажимаем клавишу Enter")
 
     def check_result_text_not_visible(self):
         expect(self.result_text).not_to_be_visible()
-        logger.info(f"Проверяем не появление текст при отправке пустого поля")
+        logger.info("Проверяем не появление текст при отправке пустого поля")
 
     def check_result(self, expected: str):
         expect(self.result_text).to_have_text(expected)
-        logger.info(f"Проверяем результат на соответствие с введенным текстом")
+        logger.info("Проверяем результат на соответствие с введенным текстом")
 
     def check_invalid_chars(self):
         expect(self.error_valid_chars_string).to_be_visible()
-        logger.info(f"Проверяем Непоявление сообщения при отправке валидных символов")
+        logger.info("Проверяем Непоявление сообщения при отправке валидных символов")
 
     def check_min_valid_chars(self):
         expect(self.error_min_chars_string).to_be_visible()
-        logger.info(f"Проверяем появление сообщения при отправке менее 2-х символов")
+        logger.info("Проверяем появление сообщения при отправке менее 2-х символов")
 
     def check_max_valid_chars(self):
         expect(self.error_max_chars_string).to_be_visible()
-        logger.info(f"Проверяем появления сообщения при отправке более 25 символов")
+        logger.info("Проверяем появления сообщения при отправке более 25 символов")
