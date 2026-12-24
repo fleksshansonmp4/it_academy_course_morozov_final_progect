@@ -8,6 +8,9 @@ from pages.input_page import InputPage
 from pages.button_page import ButtonPage
 from pages.checkboxes_page import CheckBoxPage
 from pages.select_page import SelectPage
+from pages.textarea_page import TextAreaPage
+from pages.drag_and_drop_page import DragAndDropPage
+from pages.practice_form_page import PracticeFormPage
 
 @pytest.fixture()
 def input_page(page: Page):
@@ -26,12 +29,16 @@ def select_page(page: Page):
     return SelectPage(page)
 
 @pytest.fixture()
-def radio_page(page: Page):
-    return RadioPage(page)
+def textarea_page(page: Page):
+    return TextAreaPage(page)
 
 @pytest.fixture()
-def textarea_page(page: Page):
-    return TextareaPage(page)
+def drag_and_drop_page(page: Page):
+    return DragAndDropPage(page)
+
+@pytest.fixture()
+def practice_form_page(page: Page):
+    return PracticeFormPage(page)
 
 SCREENSHOTS_DIR = Path("reports/screenshots_history")
 
